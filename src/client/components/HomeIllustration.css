@@ -1,0 +1,9 @@
+.home-art { flex: 1; min-height: 250px; position: relative; margin-top: 12px; }
+.home-art__gift { position: absolute; left: 50%; bottom: 34px; width: 116px; height: 168px; transform-origin: 50% 110%; }
+.home-art__paper { position: relative; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 30px rgba(80, 30, 90, .16); animation: float 4.2s ease-in-out infinite; }
+.home-art__ribbon { position: absolute; background: var(--ribbon); }
+.home-art__ribbon--down { top: 0; bottom: 0; left: 50%; width: 16px; margin-left: -8px; }
+.home-art__ribbon--across { left: 0; right: 0; top: 34%; height: 16px; }
+.home-art__glasses { position: absolute; left: 50%; bottom: 0; width: 270px; height: 198px; margin-left: -135px; overflow: visible; }
+.home-art__glass { animation: 3.8s cubic-bezier(.5, 0, .3, 1) infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.home-art__spark { animation: spark 3.8s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }

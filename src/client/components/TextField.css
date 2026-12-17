@@ -1,0 +1,1 @@
+.text-field { flex: 1; min-width: 0; height: 52px; box-sizing: border-box; border: 1.5px solid var(--ink-faint); border-radius: var(--radius-sm); padding: 0 16px; background: var(--surface); color: var(--ink); font-size: 18px; font-weight: 700; }

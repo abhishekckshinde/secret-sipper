@@ -1,0 +1,9 @@
+.ring { position: relative; width: 140px; height: 140px; flex: none; }
+.ring.is-ending { animation: beat 1s ease-in-out infinite; }
+.ring.is-done { animation: shake .12s linear 5; }
+.ring__svg { display: block; transform: rotate(-90deg); }
+.ring__progress { transition: stroke-dashoffset .95s linear; }
+.ring__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring__seconds { font-size: 52px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ring__done { font-size: 34px; line-height: 1; font-weight: 800; }
+.ring__unit { font-size: 14px; font-weight: 700; }

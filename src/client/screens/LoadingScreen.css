@@ -1,0 +1,1 @@
+.loading { flex: 1; display: grid; place-items: center; font-weight: 700; animation: hint 1.8s ease-in-out infinite; }

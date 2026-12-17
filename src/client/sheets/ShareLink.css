@@ -1,0 +1,4 @@
+.share-link { display: flex; flex-direction: column; gap: 8px; border-radius: var(--radius-md); padding: 12px 14px; background: var(--surface-glass); box-shadow: inset 0 0 0 1.5px var(--ink-hairline); }
+.share-link__title { font-weight: 800; }
+.share-link__url { font-size: 15px; overflow-wrap: anywhere; }
+.share-link__note { font-size: 14px; }

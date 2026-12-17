@@ -1,0 +1,4 @@
+.party-menu__add { display: flex; gap: 8px; }
+.party-menu__field { border: 2px solid var(--ink); background: #FFFFFF; font-size: 17px; }
+.party-menu__players { display: flex; flex-wrap: wrap; gap: 8px; }
+.party-menu__end { color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }

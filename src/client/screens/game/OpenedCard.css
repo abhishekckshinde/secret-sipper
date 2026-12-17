@@ -1,0 +1,13 @@
+.opened { flex: 1; min-height: 430px; position: relative; z-index: 0; overflow: hidden; border-radius: var(--radius-xl); background: var(--gradient-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; }
+.opened__body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+.opened__heading { display: flex; flex-direction: column; gap: 2px; }
+.opened__kind { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 1.05; color: var(--accent); }
+.opened__for { font-weight: 700; }
+.opened__text { margin: auto 0; font-size: 35px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; text-wrap: pretty; }
+.opened__text.is-revealed { animation: rise .5s .5s var(--ease-spring) backwards; }
+.opened__text.is-swapped { animation: slide-in .38s var(--ease-spring); }
+.opened__text.is-swapped-again { animation: slide-in-again .38s var(--ease-spring); }
+.opened__answer { animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) backwards; border-top: 3px dotted #D61F56; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+.opened__answer-label { font-weight: 700; }
+.opened__answer-text { font-size: 27px; line-height: 1.18; font-weight: 800; color: var(--accent); text-wrap: pretty; }
+.opened__sips { margin-top: auto; background: var(--gradient-warm); border-radius: var(--radius-md); padding: 14px 16px; font-weight: 700; text-wrap: pretty; }

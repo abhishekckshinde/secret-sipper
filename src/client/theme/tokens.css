@@ -1,0 +1,51 @@
+/* Design tokens: change the look of the whole game here. */
+:root {
+  /* Text and surfaces */
+  --ink: #2B0F3A;
+  --ink-soft: rgba(43, 15, 58, .24);
+  --ink-faint: rgba(43, 15, 58, .16);
+  --ink-hairline: rgba(43, 15, 58, .1);
+  --accent: #A3155F;
+  --accent-ring: #C9307C;
+  --focus: #3A6FE0;
+  --surface: #FFFAFC;
+  --surface-glass: rgba(255, 255, 255, .7);
+  --surface-glass-strong: rgba(255, 255, 255, .75);
+  --page: #FFF8F4;
+  --on-accent: #FFFFFF;
+
+  /* Gradients */
+  --gradient-page: linear-gradient(165deg, #FFFBF5 0%, #FFF3F4 50%, #F3F1FF 100%);
+  --gradient-primary: linear-gradient(120deg, #C2307F, #D2452B);
+  --gradient-title: linear-gradient(100deg, #8A3FB8, #C9307C 50%, #DB5230);
+  --gradient-warm: linear-gradient(120deg, rgba(255, 221, 150, .55), rgba(255, 178, 178, .45));
+  --gradient-stepper: linear-gradient(120deg, rgba(255, 214, 140, .6), rgba(255, 170, 190, .5));
+  --gradient-card: linear-gradient(170deg, #FFFFFF, #FFF1EC);
+  --gradient-close: linear-gradient(135deg, #D61F56, #8E1AA0);
+  --glow-pink: rgba(255, 150, 180, .3);
+  --glow-peach: rgba(255, 196, 120, .3);
+
+  /* Type */
+  --font-display: 'Bagel Fat One', 'Arial Black', sans-serif;
+  --font-body: Figtree, system-ui, sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --shadow-button: 0 8px 18px rgba(200, 60, 90, .22);
+  --shadow-card: 0 22px 44px rgba(80, 30, 90, .16);
+  --shadow-soft: 0 3px 10px rgba(43, 15, 58, .12);
+  --ring-idle: inset 0 0 0 1.5px var(--ink-faint);
+  --ring-active: 0 0 0 4px var(--accent-ring);
+
+  /* Layout */
+  --page-max: 480px;
+  --gutter: 20px;
+  --safe-bottom: max(22px, env(safe-area-inset-bottom));
+
+  /* Motion */
+  --ease-spring: cubic-bezier(.2, .9, .3, 1.1);
+  --ease-pop: cubic-bezier(.2, 1.3, .4, 1);
+}
