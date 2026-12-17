@@ -1,0 +1,5 @@
+.choice-grid { display: grid; gap: 12px; }
+.choice--tile { text-align: left; border-radius: var(--radius-lg); overflow: hidden; padding: 0; background: var(--surface); box-shadow: var(--ring-idle); display: flex; flex-direction: column; }
+.choice--tile[aria-pressed='true'] { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--accent-ring); }
+.choice--pill { min-height: 72px; border-radius: var(--radius-md); background: transparent; box-shadow: inset 0 0 0 2px var(--ink-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.choice--pill[aria-pressed='true'] { background: var(--gradient-primary); color: var(--on-accent); }

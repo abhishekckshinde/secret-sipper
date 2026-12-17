@@ -1,0 +1,3 @@
+.trick-answer { animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) backwards; border-top: 3px dotted #D61F56; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+.trick-answer__label { font-weight: 700; }
+.trick-answer__text { font-size: 27px; line-height: 1.18; font-weight: 800; color: var(--accent); text-wrap: pretty; }

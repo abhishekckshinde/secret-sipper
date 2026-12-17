@@ -1,0 +1,47 @@
+/* Wrapping paper and ribbon for each kind of card.
+   Add class "paper--<kind>" to an element; it then provides:
+   --paper (background), --ribbon (band), --ribbon-from/--ribbon-to/--ribbon-edge (bow). */
+
+:root {
+  --paper-white: rgba(255, 255, 255, .55);
+  --pattern-dots:
+    radial-gradient(circle at 12px 12px, var(--paper-white) 2.5px, transparent 3.2px 6px, var(--paper-white) 6.6px 8.6px, transparent 9.3px) 0 0 / 48px 48px,
+    radial-gradient(circle at 36px 36px, var(--paper-white) 2.5px, transparent 3.2px 6px, var(--paper-white) 6.6px 8.6px, transparent 9.3px) 0 0 / 48px 48px;
+  --pattern-zigzag:
+    linear-gradient(135deg, var(--paper-white) 25%, transparent 25%) -22px 0 / 44px 44px,
+    linear-gradient(225deg, var(--paper-white) 25%, transparent 25%) -22px 0 / 44px 44px,
+    linear-gradient(315deg, var(--paper-white) 25%, transparent 25%) 0 0 / 44px 44px,
+    linear-gradient(45deg, var(--paper-white) 25%, transparent 25%) 0 0 / 44px 44px;
+  --pattern-arcs: radial-gradient(circle at 50% 100%, var(--paper-white) 6px, transparent 6.8px 12px, var(--paper-white) 12.8px 15px, transparent 15.8px 20px, var(--paper-white) 20.8px 22.5px, transparent 23.2px) 0 0 / 52px 28px;
+  --pattern-check:
+    linear-gradient(90deg, rgba(255, 255, 255, .38) 50%, transparent 50%) 0 0 / 44px 44px,
+    linear-gradient(rgba(255, 255, 255, .38) 50%, transparent 50%) 0 0 / 44px 44px;
+  --pattern-stripes: repeating-linear-gradient(45deg, rgba(255, 255, 255, .42) 0 14px, transparent 14px 32px);
+
+  /* The two ribbon colours */
+  --gold-from: #FFE9A3; --gold-to: #F2A531; --gold-edge: #B06F1C;
+  --plum-from: #C6A4F2; --plum-to: #9474DA; --plum-edge: #6442A8;
+}
+
+/* Add "ribbon--gold" or "ribbon--plum" to anything that needs a ribbon without a paper. */
+.ribbon--gold { --ribbon-from: var(--gold-from); --ribbon-to: var(--gold-to); --ribbon-edge: var(--gold-edge); }
+.ribbon--plum { --ribbon-from: var(--plum-from); --ribbon-to: var(--plum-to); --ribbon-edge: var(--plum-edge); }
+
+
+.paper--never   { --paper: var(--pattern-zigzag), linear-gradient(150deg, #FFB3C0, #FFD3B0); }
+.paper--likely  { --paper: var(--pattern-dots), linear-gradient(150deg, #FFE5A3, #FFC6A0); }
+.paper--truth   { --paper: var(--pattern-check), linear-gradient(150deg, #B5CBFF, #DDC2FF); }
+.paper--dare    { --paper: var(--pattern-dots), linear-gradient(150deg, #FFAECF, #FFC4AA); }
+.paper--trick   { --paper: var(--pattern-arcs), linear-gradient(150deg, #F6B5DF, #C5BBFF); }
+.paper--first   { --paper: var(--pattern-stripes), linear-gradient(150deg, #FFE0A0, #FFB7CC); }
+.paper--timed   { --paper: var(--pattern-zigzag), linear-gradient(150deg, #A9E4EE, #BCC6FF); }
+.paper--mission { --paper: var(--pattern-stripes), linear-gradient(150deg, #BFB2E6, #E2C6F2); }
+.paper--rule    { --paper: var(--pattern-arcs), linear-gradient(150deg, #FFC6DA, #E2C0F5); }
+.paper--round   { --paper: var(--pattern-check), linear-gradient(150deg, #FFD0B5, #F9B3CE); }
+.paper--water   { --paper: var(--pattern-dots), linear-gradient(150deg, #B3D5FF, #BBF0F2); }
+.paper--gift    { --paper: var(--pattern-arcs), linear-gradient(150deg, #FFE8A8, #FFC7B5, #F3B4D8); }
+
+/* Which ribbon goes with which paper */
+.paper--truth, .paper--dare, .paper--trick, .paper--timed, .paper--mission, .paper--rule { --ribbon-from: var(--gold-from); --ribbon-to: var(--gold-to); --ribbon-edge: var(--gold-edge); }
+.paper--never, .paper--likely, .paper--first, .paper--round, .paper--water, .paper--gift { --ribbon-from: var(--plum-from); --ribbon-to: var(--plum-to); --ribbon-edge: var(--plum-edge); }
+[class*='paper--'], .ribbon--gold, .ribbon--plum { --ribbon: linear-gradient(120deg, var(--ribbon-from), var(--ribbon-to)); }

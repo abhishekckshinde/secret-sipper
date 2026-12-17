@@ -1,0 +1,8 @@
+.end { padding-top: 52px; }
+.awards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.award { background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; }
+.award__body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.award__title { font-family: var(--font-display); font-size: 23px; line-height: 1.1; color: var(--accent); }
+.award__who { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+.end__note { margin: 0; }
+.end__actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }

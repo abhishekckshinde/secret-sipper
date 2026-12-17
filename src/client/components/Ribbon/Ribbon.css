@@ -1,0 +1,5 @@
+.ribbon { position: absolute; background: var(--ribbon); pointer-events: none; }
+.ribbon--down { top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; }
+.ribbon--across { left: 0; right: 0; top: 34%; height: 44px; margin-top: -22px; }
+.ribbon--down.is-leaving { z-index: 3; animation: ribbon-up .5s cubic-bezier(.5, 0, .8, .5) both; }
+.ribbon--across.is-leaving { z-index: 3; animation: ribbon-side .5s cubic-bezier(.5, 0, .8, .5) both; }

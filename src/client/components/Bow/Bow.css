@@ -1,0 +1,7 @@
+.bow { position: absolute; left: 50%; top: 34%; width: 210px; height: 136px; margin: -76px 0 0 -105px; filter: drop-shadow(0 6px 8px rgba(80, 30, 90, .18)); }
+.bow--wiggle { animation: wiggle 3.6s ease-in-out infinite; }
+.bow--flying { z-index: 4; animation: bow-off .7s cubic-bezier(.4, 0, .7, .6) both; }
+.bow__from { stop-color: var(--ribbon-from); }
+.bow__to { stop-color: var(--ribbon-to); }
+.bow__edge { stroke: var(--ribbon-edge); stroke-width: 2.5; }
+.bow__shade { fill: #000000; fill-opacity: .14; }

@@ -1,0 +1,1 @@
+.chip { min-height: 44px; border-radius: var(--radius-sm); padding: 0 12px; background: var(--gradient-warm); font-weight: 700; display: flex; align-items: center; gap: 8px; }

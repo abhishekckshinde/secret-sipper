@@ -1,0 +1,6 @@
+.home { flex: 1; display: flex; flex-direction: column; }
+.home__intro { padding: 60px 24px 0; display: flex; flex-direction: column; gap: 14px; }
+.home__tagline { margin: 0; font-size: 19px; max-width: 320px; text-wrap: balance; }
+.home__actions { padding: 20px 24px var(--safe-bottom); display: flex; flex-direction: column; gap: 10px; }
+.home__actions .notice { text-align: center; font-weight: 700; }
+.home__small-print { margin: 0; font-size: 14px; text-align: center; text-wrap: balance; }

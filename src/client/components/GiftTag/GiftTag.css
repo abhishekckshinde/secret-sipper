@@ -1,0 +1,5 @@
+.gift-tag { position: absolute; left: 24px; right: 24px; bottom: 28px; background: var(--surface); border-radius: var(--radius-md); padding: 18px 20px 18px 46px; text-align: left; transform: rotate(-2deg); box-shadow: 0 10px 22px rgba(80, 30, 90, .18); display: flex; flex-direction: column; gap: 2px; }
+.gift-tag__hole { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--ink); }
+.gift-tag__to { font-size: 16px; font-weight: 600; }
+.gift-tag__name { font-family: var(--font-display); font-size: 34px; line-height: 1.05; overflow-wrap: anywhere; }
+.gift-tag__note { font-size: 17px; font-weight: 700; color: var(--accent); }

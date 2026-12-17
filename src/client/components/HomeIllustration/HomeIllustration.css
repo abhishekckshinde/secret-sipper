@@ -1,0 +1,2 @@
+.home-art { flex: 1; min-height: 250px; position: relative; margin-top: 12px; }
+.home-art__glasses { position: absolute; left: 50%; bottom: 0; width: 270px; height: 198px; margin-left: -135px; overflow: visible; }

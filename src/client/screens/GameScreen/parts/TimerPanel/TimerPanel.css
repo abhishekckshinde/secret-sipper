@@ -1,0 +1,2 @@
+.timer-panel { display: flex; align-items: center; gap: 18px; }
+.timer-panel__start { flex: 1; min-height: 64px; font-size: 18px; }
