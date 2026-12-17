@@ -1,0 +1,6 @@
+.page-title {
+  margin: 0; font-family: var(--font-display); font-weight: 400; line-height: .95;
+  background: var(--gradient-title); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em;
+}
+.page-title--lg { font-size: 44px; }
+.page-title--xl { font-size: 76px; line-height: .9; letter-spacing: -.01em; }

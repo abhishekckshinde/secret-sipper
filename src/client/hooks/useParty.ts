@@ -1,7 +1,9 @@
-// Loads a party from the server and keeps its game saved while you play.
-import { useCallback, useEffect, useRef, useState } from 'react';
+// Loads a party from the server, and unlocks, locks or deletes it.
+import { useCallback, useEffect, useState } from 'react';
 import { useServices } from '../services/ServicesContext';
 import type { GameState } from '../game/types';
+import { OFFLINE_MESSAGE, wrongPinMessage } from '../messages';
+import type { PinFeedback } from '../screens/PinScreen';
 
 export type PartyStatus =
   | { status: 'loading' }
@@ -9,10 +11,6 @@ export type PartyStatus =
   | { status: 'ready'; game: GameState }
   | { status: 'missing' }
   | { status: 'offline' };
-
-export type UnlockOutcome = { ok: true } | { ok: false; message: string; lockedUntil?: number };
-
-const SAVE_DELAY_MS = 700;
 
 export function useParty(id: string) {
   const { parties, memory } = useServices();
@@ -32,14 +30,15 @@ export function useParty(id: string) {
     return () => { current = false; };
   }, [id, parties, memory, open]);
 
-  const unlock = useCallback(async (pin: string): Promise<UnlockOutcome> => {
+  /** Tries a PIN. Returns nothing when it works, otherwise what the PIN screen should show. */
+  const unlock = useCallback(async (pin: string): Promise<PinFeedback> => {
     const r = await parties.join(id, pin);
     switch (r.status) {
-      case 'ok': open(r.game); return { ok: true };
-      case 'wrong_pin': return { ok: false, message: `That's not it. ${r.attemptsLeft} ${r.attemptsLeft === 1 ? 'try' : 'tries'} left.` };
-      case 'locked_out': return { ok: false, message: '', lockedUntil: Date.now() + r.waitMs };
-      case 'missing': memory.forget(id); setParty({ status: 'missing' }); return { ok: false, message: '' };
-      case 'offline': return { ok: false, message: "Couldn't reach the game. Check your connection and try again." };
+      case 'ok': open(r.game); return;
+      case 'wrong_pin': return { message: wrongPinMessage(r.attemptsLeft) };
+      case 'locked_out': return { message: '', lockedUntil: Date.now() + r.waitMs };
+      case 'missing': memory.forget(id); setParty({ status: 'missing' }); return;
+      case 'offline': return { message: OFFLINE_MESSAGE };
     }
   }, [id, parties, memory, open]);
 
@@ -54,26 +53,4 @@ export function useParty(id: string) {
   }, [id, parties, memory]);
 
   return { party, unlock, lock, remove };
-}
-
-/** Saves the game shortly after each change, and once more if the page is closed or reloaded. */
-export function useAutosave(id: string, game: GameState) {
-  const { parties } = useServices();
-  const latest = useRef(game);
-  const pending = useRef(false);
-  const first = useRef(true);
-
-  useEffect(() => {
-    latest.current = game;
-    if (first.current) { first.current = false; return; }
-    pending.current = true;
-    const timer = setTimeout(() => { pending.current = false; void parties.save(id, game); }, SAVE_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [id, game, parties]);
-
-  useEffect(() => {
-    const flush = () => { if (pending.current) { pending.current = false; parties.saveOnExit(id, latest.current); } };
-    window.addEventListener('pagehide', flush);
-    return () => window.removeEventListener('pagehide', flush);
-  }, [id, parties]);
 }

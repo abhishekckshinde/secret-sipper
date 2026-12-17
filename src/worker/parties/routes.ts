@@ -1,5 +1,5 @@
 // HTTP for parties. Turns requests into PartyService calls and outcomes into responses.
-import { Hono, type Context } from 'hono';
+import { Hono, type Context, type Next } from 'hono';
 import { isPartyId, type ApiError } from '../../shared/party';
 import type { PartySessions } from '../security/session';
 import type { PartyService } from './partyService';
@@ -8,6 +8,8 @@ export type PartyRouteDeps = { service: PartyService; sessions: PartySessions };
 type Env = { Variables: { deps: PartyRouteDeps } };
 
 const fail = (c: Context, body: ApiError, status: 400 | 401 | 403 | 404 | 429) => c.json(body, status);
+/** The party id from the URL; already checked by `validId`. */
+const partyId = (c: Context) => c.req.param('id') ?? '';
 const readJson = async (c: Context): Promise<Record<string, unknown>> => c.req.json<Record<string, unknown>>().catch(() => ({}));
 
 export function partyRoutes(getDeps: (c: Context) => PartyRouteDeps) {
@@ -19,11 +21,13 @@ export function partyRoutes(getDeps: (c: Context) => PartyRouteDeps) {
   });
 
   // Junk ids never reach the database.
-  app.use('/:id/*', async (c, next) => (isPartyId(c.req.param('id') ?? '') ? next() : fail(c, { error: 'not_found' }, 404)));
-  app.use('/:id', async (c, next) => (isPartyId(c.req.param('id') ?? '') ? next() : fail(c, { error: 'not_found' }, 404)));
+  const validId = async (c: Context<Env>, next: Next) => (isPartyId(partyId(c)) ? next() : fail(c, { error: 'not_found' }, 404));
+  app.use('/:id', validId);
+  app.use('/:id/*', validId);
 
-  /** Only phones that typed the PIN may read or change a party. */
-  const requireSession = async (c: Context<Env>, id: string) => c.var.deps.sessions.has(c, id);
+  /** Only phones that typed the PIN may change a party. */
+  const sessionRequired = async (c: Context<Env>, next: Next) =>
+    (await c.var.deps.sessions.has(c, partyId(c))) ? next() : fail(c, { error: 'locked', waitMs: 0 }, 401);
 
   app.post('/', async (c) => {
     const { service, sessions } = c.var.deps;
@@ -35,16 +39,16 @@ export function partyRoutes(getDeps: (c: Context) => PartyRouteDeps) {
   });
 
   app.get('/:id', async (c) => {
-    const id = c.req.param('id');
-    const { service } = c.var.deps;
-    const waitMs = await service.lockedFor(id);
-    if (waitMs === null) return fail(c, { error: 'not_found' }, 404);
-    if (!(await requireSession(c, id))) return fail(c, { error: 'locked', waitMs }, 401);
-    return c.json({ game: await service.load(id) });
+    const id = partyId(c);
+    const { service, sessions } = c.var.deps;
+    const outcome = await service.open(id, await sessions.has(c, id));
+    if (outcome.ok) return c.json({ game: outcome.game });
+    if (outcome.reason === 'not_found') return fail(c, { error: 'not_found' }, 404);
+    return fail(c, { error: 'locked', waitMs: outcome.waitMs }, 401);
   });
 
   app.post('/:id/join', async (c) => {
-    const id = c.req.param('id');
+    const id = partyId(c);
     const { service, sessions } = c.var.deps;
     const outcome = await service.join(id, (await readJson(c)).pin);
     if (outcome.ok) {
@@ -59,23 +63,20 @@ export function partyRoutes(getDeps: (c: Context) => PartyRouteDeps) {
     }
   });
 
-  app.put('/:id/game', async (c) => {
-    const id = c.req.param('id');
-    if (!(await requireSession(c, id))) return fail(c, { error: 'locked', waitMs: 0 }, 401);
-    const result = await c.var.deps.service.saveGame(id, (await readJson(c)).game);
+  app.put('/:id/game', sessionRequired, async (c) => {
+    const result = await c.var.deps.service.saveGame(partyId(c), (await readJson(c)).game);
     if (result === 'bad_game') return fail(c, { error: 'bad_game' }, 400);
     if (result === 'not_found') return fail(c, { error: 'not_found' }, 404);
     return c.json({ ok: true });
   });
 
   app.post('/:id/lock', (c) => {
-    c.var.deps.sessions.revoke(c, c.req.param('id'));
+    c.var.deps.sessions.revoke(c, partyId(c));
     return c.json({ ok: true });
   });
 
-  app.delete('/:id', async (c) => {
-    const id = c.req.param('id');
-    if (!(await requireSession(c, id))) return fail(c, { error: 'locked', waitMs: 0 }, 401);
+  app.delete('/:id', sessionRequired, async (c) => {
+    const id = partyId(c);
     await c.var.deps.service.remove(id);
     c.var.deps.sessions.revoke(c, id);
     return c.json({ ok: true });

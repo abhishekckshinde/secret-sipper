@@ -6,8 +6,8 @@ import { App } from '../../src/client/App';
 import { feature, scenario } from '../support/bdd';
 import { aGameWithDeck } from '../support/builders';
 import { fakeServer, withServices } from '../support/fakeServices';
+import { press } from '../support/press';
 
-const press = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
 const PARTY = '/p/abcdefghjk';
 
 beforeEach(() => history.replaceState(null, '', PARTY));

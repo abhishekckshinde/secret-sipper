@@ -5,7 +5,6 @@ export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 20;
 export const DEFAULT_PLAYER_SLOTS = 6;
 export const NAME_MAX_LENGTH = 14;
-export const PIN_LENGTH = 4;
 /** House rules and missions last this many cards. */
 export const RULE_LASTS = 4;
 /** A water break comes before every Nth player's turn. */

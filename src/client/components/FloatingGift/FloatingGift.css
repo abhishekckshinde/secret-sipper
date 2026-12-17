@@ -1,0 +1,14 @@
+.floating-gift { position: absolute; left: 50%; bottom: 34px; width: 116px; height: 168px; transform-origin: 50% 110%; }
+.floating-gift__paper {
+  position: relative; width: 100%; height: 100%; border-radius: 16px; overflow: hidden;
+  background: var(--pattern-dots), linear-gradient(150deg, var(--gift-from), var(--gift-to));
+  box-shadow: 0 14px 30px rgba(80, 30, 90, .16); animation: float 4.2s ease-in-out var(--float-delay, 0s) infinite;
+}
+.floating-gift__ribbon { position: absolute; background: var(--ribbon); }
+.floating-gift__ribbon--down { top: 0; bottom: 0; left: 50%; width: 16px; margin-left: -8px; }
+.floating-gift__ribbon--across { left: 0; right: 0; top: 34%; height: 16px; }
+
+/* Three looks, each with its own tilt and timing */
+.floating-gift--lilac { margin-left: -112px; transform: rotate(-19deg); --gift-from: #C3C2FF; --gift-to: #E3C4FF; --float-delay: 0s; }
+.floating-gift--peach { margin-left: -4px; transform: rotate(19deg); --gift-from: #FFE3A0; --gift-to: #FFC2A3; --float-delay: -1.4s; }
+.floating-gift--pink { margin-left: -58px; --gift-from: #FFB9CB; --gift-to: #F5A6CF; --float-delay: -2.8s; }

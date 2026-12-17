@@ -5,8 +5,8 @@ import { beforeEach, expect } from 'vitest';
 import { App } from '../../src/client/App';
 import { feature, scenario } from '../support/bdd';
 import { fakeServer, withServices } from '../support/fakeServices';
+import { press } from '../support/press';
 
-const press = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
 
 beforeEach(() => history.replaceState(null, '', '/'));
 

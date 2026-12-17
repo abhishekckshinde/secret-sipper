@@ -1,7 +1,7 @@
 import { expect } from 'vitest';
 import { CARDS } from '../../src/client/game/cards';
 import { dealDeck } from '../../src/client/game/deck';
-import { seededRandom } from '../../src/client/game/random';
+import { seededRandom } from '../support/random';
 import { PERSONAL_KINDS } from '../../src/client/game/rules';
 import { feature, scenario } from '../support/bdd';
 import { settings } from '../support/builders';

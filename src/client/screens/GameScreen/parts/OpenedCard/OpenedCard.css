@@ -1,0 +1,6 @@
+.opened { flex: 1; min-height: 430px; position: relative; z-index: 0; overflow: hidden; border-radius: var(--radius-xl); background: var(--gradient-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; }
+.opened__body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+.opened__heading { display: flex; flex-direction: column; gap: 2px; }
+.opened__kind { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 1.05; color: var(--accent); }
+.opened__for { font-weight: 700; }
+.opened__sips { margin-top: auto; }

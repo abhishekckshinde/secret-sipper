@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 import { currentCard, gameReducer } from '../../src/client/game/game';
-import { seededRandom } from '../../src/client/game/random';
+import { seededRandom } from '../support/random';
 import { activeRule, describeCard, progressLabel } from '../../src/client/game/view';
 import { feature, scenario } from '../support/bdd';
 import { aGameWithDeck } from '../support/builders';

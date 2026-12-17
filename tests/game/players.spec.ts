@@ -2,7 +2,7 @@ import { expect } from 'vitest';
 import { awardsFor } from '../../src/client/game/awards';
 import { gameReducer } from '../../src/client/game/game';
 import { withFinalNames } from '../../src/client/game/players';
-import { seededRandom } from '../../src/client/game/random';
+import { seededRandom } from '../support/random';
 import { feature, scenario } from '../support/bdd';
 import { aGame, aGameWithDeck, players } from '../support/builders';
 

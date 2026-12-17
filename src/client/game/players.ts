@@ -1,11 +1,18 @@
 import { randomId } from './random';
-import { DEFAULT_PLAYER_SLOTS } from './rules';
-import type { Player, PlayerId, Random } from './types';
+import { DEFAULT_PLAYER_SLOTS, MAX_PLAYERS, MIN_PLAYERS } from './rules';
+import type { Player, PlayerId } from './types';
 
-export const newPlayer = (random?: Random): Player => ({ id: randomId(random), name: '' });
+export const newPlayer = (): Player => ({ id: randomId(), name: '' });
 
-export const blankPlayers = (count = DEFAULT_PLAYER_SLOTS, random?: Random): Player[] =>
-  Array.from({ length: count }, () => newPlayer(random));
+export const blankPlayers = (count = DEFAULT_PLAYER_SLOTS): Player[] =>
+  Array.from({ length: count }, () => newPlayer());
+
+export const canAddPlayer = (players: readonly Player[]) => players.length < MAX_PLAYERS;
+/** Drops players from the end, or adds blank ones, to reach `count`. */
+export const resizePlayers = (players: readonly Player[], count: number): Player[] =>
+  count <= players.length ? players.slice(0, count) : [...players, ...blankPlayers(count - players.length)];
+
+export const canRemovePlayer = (players: readonly Player[]) => players.length > MIN_PLAYERS;
 
 /** Fills empty names ("Player 3") and numbers duplicates ("Sam", "Sam 2"). */
 export function withFinalNames(players: Player[]): Player[] {

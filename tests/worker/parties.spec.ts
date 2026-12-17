@@ -3,6 +3,7 @@ import { LOCKOUT_MS, MAX_PIN_ATTEMPTS } from '../../src/shared/party';
 import { CREATE_LIMIT_PER_HOUR } from '../../src/worker/parties/partyService';
 import { feature, scenario } from '../support/bdd';
 import { aPartyService } from '../support/fakes';
+import { DAY_MS } from '../../src/worker/time';
 
 const GAME = { players: ['Priya'], position: 0 };
 
@@ -85,19 +86,24 @@ feature('Saving and cleaning up', () => {
   scenario('progress is saved and loaded back', async () => {
     const { service, id } = await aPartyWithPin();
     expect(await service.saveGame(id, { position: 7 })).toBe('saved');
-    expect(await service.load(id)).toEqual({ position: 7 });
+    expect(await service.open(id, true)).toEqual({ ok: true, game: { position: 7 } });
+  });
+
+  scenario('a phone without the PIN only learns that the party is locked', async () => {
+    const { service, id } = await aPartyWithPin();
+    expect(await service.open(id, false)).toEqual({ ok: false, reason: 'locked', waitMs: 0 });
   });
 
   scenario('parties untouched for 30 days are deleted overnight', async () => {
     const { service, id, clock } = await aPartyWithPin();
-    clock.advance(31 * 86_400_000);
+    clock.advance(31 * DAY_MS);
     await service.removeIdleParties();
-    expect(await service.load(id)).toBeNull();
+    expect(await service.open(id, true)).toEqual({ ok: false, reason: 'not_found' });
   });
 
   scenario('finishing a party deletes it', async () => {
     const { service, id } = await aPartyWithPin();
     await service.remove(id);
-    expect(await service.lockedFor(id)).toBeNull();
+    expect(await service.open(id, true)).toEqual({ ok: false, reason: 'not_found' });
   });
 });

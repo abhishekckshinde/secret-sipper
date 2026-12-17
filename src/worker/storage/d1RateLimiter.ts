@@ -5,15 +5,17 @@ export class D1RateLimiter implements RateLimiter {
   constructor(private readonly db: D1Database, private readonly now: () => number = Date.now) {}
 
   async allow(key: string, limit: number, windowMs: number) {
-    const now = this.now();
-    const row = await this.db.prepare('SELECT count, window_start FROM throttle WHERE key = ?').bind(key).first<{ count: number; window_start: number }>();
-    if (!row || now - row.window_start > windowMs) {
-      await this.db.prepare('INSERT OR REPLACE INTO throttle (key, count, window_start) VALUES (?, 1, ?)').bind(key, now).run();
-      return true;
-    }
-    if (row.count >= limit) return false;
-    await this.db.prepare('UPDATE throttle SET count = count + 1 WHERE key = ?').bind(key).run();
-    return true;
+    // One statement: start a new window if the old one ended, otherwise count one more.
+    const windowStart = this.now() - windowMs;
+    const row = await this.db
+      .prepare(`INSERT INTO throttle (key, count, window_start) VALUES (?1, 1, ?2)
+        ON CONFLICT(key) DO UPDATE SET
+          count = CASE WHEN window_start < ?3 THEN 1 ELSE count + 1 END,
+          window_start = CASE WHEN window_start < ?3 THEN excluded.window_start ELSE window_start END
+        RETURNING count`)
+      .bind(key, this.now(), windowStart)
+      .first<{ count: number }>();
+    return (row?.count ?? 1) <= limit;
   }
 
   /** Drops counters from windows that ended before `at`. */

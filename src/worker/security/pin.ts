@@ -4,10 +4,12 @@ import type { PinHasher } from '../parties/ports';
  * Hashes a PIN with its salt and a server-only secret ("pepper"), so a copy of the database
  * alone isn't enough to work PINs out.
  */
+const encoder = new TextEncoder();
+
 export function pepperedSha256(secret: string): PinHasher {
   return {
     async hash(pin, salt) {
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${pin}:${secret}`));
+      const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}:${pin}:${secret}`));
       return btoa(String.fromCharCode(...new Uint8Array(digest)));
     },
   };

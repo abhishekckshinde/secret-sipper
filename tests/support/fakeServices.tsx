@@ -1,7 +1,7 @@
 // A fake server and memory for UI specs.
 import type { ReactNode } from 'react';
 import { vi } from 'vitest';
-import { seededRandom } from '../../src/client/game/random';
+import { seededRandom } from './random';
 import type { GameState } from '../../src/client/game/types';
 import type { PartyGateway } from '../../src/client/services/partyGateway';
 import { ServicesProvider } from '../../src/client/services/ServicesContext';

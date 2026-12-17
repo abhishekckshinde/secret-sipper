@@ -23,8 +23,8 @@ export function partyServiceFor(env: Env) {
 export function createApp() {
   const app = new Hono<{ Bindings: Env }>();
   app.route('/api/parties', partyRoutes((c) => ({
-    service: partyServiceFor(c.env as Env),
-    sessions: new PartySessions((c.env as Env).SESSION_SECRET),
+    service: partyServiceFor(c.env),
+    sessions: new PartySessions(c.env.SESSION_SECRET),
   })));
   app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404));
   return app;

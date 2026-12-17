@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { secondsUntil } from './secondsUntil';
 
 /** A restartable countdown. Calls onEnd once when it reaches zero. */
 export function useCountdown(seconds: number, onEnd: () => void) {
@@ -10,7 +11,7 @@ export function useCountdown(seconds: number, onEnd: () => void) {
   useEffect(() => {
     if (endsAt === null) return;
     const tick = () => {
-      const remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      const remaining = secondsUntil(endsAt);
       setLeft(remaining);
       if (!remaining) { clearInterval(timer); onEndRef.current(); }
     };

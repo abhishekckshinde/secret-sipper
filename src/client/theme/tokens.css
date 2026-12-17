@@ -38,6 +38,7 @@
   --shadow-card: 0 22px 44px rgba(80, 30, 90, .16);
   --shadow-soft: 0 3px 10px rgba(43, 15, 58, .12);
   --ring-idle: inset 0 0 0 1.5px var(--ink-faint);
+  --ring-hairline: inset 0 0 0 1.5px var(--ink-hairline);
   --ring-active: 0 0 0 4px var(--accent-ring);
 
   /* Layout */

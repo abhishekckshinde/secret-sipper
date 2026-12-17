@@ -1,7 +1,6 @@
 // The game as a pure reducer: (state, action) → new state. No React, no network, easy to test.
 import { dealDeck, dealLateTurn, swapIndex } from './deck';
-import { withFinalNames } from './players';
-import { MAX_PLAYERS, MIN_PLAYERS } from './rules';
+import { canAddPlayer, canRemovePlayer, withFinalNames } from './players';
 import { randomId } from './random';
 import type { GameState, Player, PlayerId, Random, Settings } from './types';
 
@@ -43,7 +42,7 @@ function unwrap(s: GameState): GameState {
 }
 
 function addPlayer(s: GameState, name: string, random: Random): GameState {
-  if (!name.trim() || s.players.length >= MAX_PLAYERS) return s;
+  if (!name.trim() || !canAddPlayer(s.players)) return s;
   const newcomer = { id: randomId(random), name };
   const players = withFinalNames([...s.players, newcomer]);
   const extra = dealLateTurn(players.map((p) => p.id), newcomer.id, s.settings, random);
@@ -51,7 +50,7 @@ function addPlayer(s: GameState, name: string, random: Random): GameState {
 }
 
 function removePlayer(s: GameState, id: PlayerId): GameState {
-  if (s.players.length <= MIN_PLAYERS) return s;
+  if (!canRemovePlayer(s.players)) return s;
   const played = s.deck.slice(0, s.position);
   const upcoming = s.deck.slice(s.position).filter((c) => c.to !== id);
   const wasTheirCard = currentCard(s)?.to === id;

@@ -1,0 +1,4 @@
+.pin-key { height: 62px; border-radius: var(--radius-md); font-weight: 800; }
+.pin-key--digit { background: var(--surface-glass-strong); font-size: 26px; }
+.pin-key--plain { background: transparent; font-size: 17px; }
+.pin-key--action { background: var(--gradient-primary); color: var(--on-accent); font-size: 20px; }

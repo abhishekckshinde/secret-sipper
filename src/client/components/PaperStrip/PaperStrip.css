@@ -1,0 +1,4 @@
+.paper-strip { flex: none; background: var(--paper); }
+.paper-strip--sm { height: 22px; }
+.paper-strip--md { height: 26px; }
+.paper-strip--lg { height: 92px; }

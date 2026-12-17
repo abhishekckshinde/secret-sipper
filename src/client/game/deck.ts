@@ -7,7 +7,7 @@ import type { CardKind, DealtCard, Level, PlayerId, Random, Settings } from './t
 type DealableKind = Exclude<CardKind, 'gift'>;
 
 /** Card numbers of a kind that suit the level. */
-export const cardsFor = (kind: DealableKind, level: Level) =>
+const cardsFor = (kind: DealableKind, level: Level) =>
   CARDS[kind].map((_, i) => i).filter((i) => level === 'cheeky' || !CARDS[kind][i].cheeky);
 
 /** Remembers what's been dealt so kinds don't repeat back to back and cards don't repeat at all. */

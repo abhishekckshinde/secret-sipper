@@ -1,9 +1,0 @@
-.mood__paper { display: block; height: 92px; }
-.mood__level { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 18px; }
-.mood__level-name { font-family: var(--font-display); font-size: 25px; line-height: 1.1; }
-.mood__level-about { font-size: 15px; line-height: 1.35; }
-.mood__subheading { margin: 0; font-size: 19px; font-weight: 800; }
-.mood__length-number { font-weight: 800; font-size: 22px; line-height: 1.1; }
-.mood__length-name { font-size: 15px; font-weight: 600; }
-.mood__summary { margin: 0; }
-.mood__next { margin-top: auto; }

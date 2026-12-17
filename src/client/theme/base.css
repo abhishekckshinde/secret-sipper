@@ -11,7 +11,6 @@ button:hover { filter: brightness(1.04); }
 button:active { transform: scale(.95); }
 button:disabled { opacity: .45; cursor: default; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Children rise in one after another */
 .stagger > * { animation: rise .5s var(--ease-spring) backwards; }
@@ -36,15 +35,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); out
 @keyframes ribbon-side { 0%, 18% { transform: none; } 100% { transform: translateX(112%); } }
 @keyframes bow-off { 0% { transform: scale(1); } 28% { transform: scale(1.28) rotate(-5deg); } 100% { transform: translateY(-420px) rotate(38deg) scale(.7); opacity: 0; } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(50px) rotate(3deg); } }
-@keyframes slide-in-again { from { opacity: 0; transform: translateX(50px) rotate(3deg); } }
 @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 @keyframes beat { 50% { transform: scale(1.07); } }
 @keyframes drift { 50% { transform: translate(12%, 9%) scale(1.2); } }
 @keyframes drift-back { 50% { transform: translate(-14%, -8%) scale(1.15); } }
 @keyframes float { 50% { transform: translateY(-9px); } }
-@keyframes clink-left { 0%, 30%, 78%, 100% { transform: translateX(-12px) rotate(-5deg); } 46%, 56% { transform: translateX(5px) rotate(11deg); } }
-@keyframes clink-right { 0%, 30%, 78%, 100% { transform: translateX(12px) rotate(5deg); } 46%, 56% { transform: translateX(-5px) rotate(-11deg); } }
-@keyframes spark { 0%, 43% { opacity: 0; transform: scale(.3); } 49% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1.35); } }
 @keyframes fall { 0% { opacity: 1; transform: translateY(-6vh) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(104vh) rotate(var(--spin, 540deg)); } }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,15 +29,19 @@ src/
       deck.ts                dealing
       game.ts                gameReducer(state, action) → new state
       view.ts, awards.ts     turning state into what's shown on screen
-    theme/                 tokens.css (colours, fonts, radii), base.css (animations), papers.ts (wrapping paper)
-    components/            Small reusable pieces: Button, Screen, PinPad, Sheet, Toggle, GiftWrap…
+    theme/                 tokens.css (colours, fonts, radii), base.css (animations), papers.css (wrapping paper and ribbons)
+    assets/                Static artwork (SVG files), imported like images
+    components/            Small reusable pieces, one folder each
+      Button/                Button.tsx + Button.css + index.ts, and the same for every component
     screens/               One screen each, built from components. They only take props.
+      GameScreen/parts/      pieces used only by that screen live beside it, in their own folders
     sheets/                The menu and help panels
     pages/                 Connect screens to services and the router
-    hooks/                 useParty (load, unlock, autosave), useCountdown…
+    hooks/                 useParty (load, unlock, lock), useAutosave, useCountdown…
     services/              PartyGateway (talks to the API), PartyMemory, Alarm, and a context to swap them
+    messages.ts            Every error message players can see, in one place
   worker/
-    index.ts, app.ts       Worker entry and wiring
+    index.ts, app.ts       Worker entry and wiring (time.ts: hour/day constants)
     parties/               routes.ts (HTTP) → partyService.ts (rules) → ports.ts (interfaces)
     security/              PIN hashing, signed session cookies, random ids
     storage/               D1 implementations of the ports
@@ -46,6 +50,7 @@ migrations/                D1 tables
 ```
 
 Principles used:
+- **One component per folder.** Each folder holds that component's `.tsx`, its `.css` and an `index.ts`. Markup only lives in `.tsx` files; artwork lives in `assets/`.
 - **Single responsibility.** Game rules, display, HTTP, storage and security each live in their own module. No component is over ~100 lines.
 - **Depend on interfaces.** Screens use `PartyGateway`, not `fetch`. `PartyService` uses `PartyRepository`, `RateLimiter` and `PinHasher`, not D1. Tests pass in fakes.
 - **One theme.** Every colour, font, radius and shadow is a CSS variable in `theme/tokens.css`. Components only use those.

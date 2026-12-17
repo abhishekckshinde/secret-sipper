@@ -1,0 +1,3 @@
+.card-text { margin: auto 0; font-size: 35px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; text-wrap: pretty; }
+.card-text.is-revealed { animation: rise .5s .5s var(--ease-spring) backwards; }
+.card-text.is-swapped { animation: slide-in .38s var(--ease-spring); }

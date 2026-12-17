@@ -6,8 +6,7 @@ import type { Clock, IdGenerator, PartyRepository, PinHasher, RateLimiter } from
 
 export const CREATE_LIMIT_PER_HOUR = 30;
 export const IDLE_PARTY_DAYS = 30;
-const HOUR = 3_600_000;
-const DAY = 86_400_000;
+import { DAY_MS, HOUR_MS } from '../time';
 
 export type CreateOutcome = { ok: true; id: string } | { ok: false; reason: 'bad_pin' | 'bad_game' | 'slow_down' };
 export type JoinOutcome =
@@ -16,6 +15,11 @@ export type JoinOutcome =
   | { ok: false; reason: 'bad_pin' }
   | { ok: false; reason: 'wrong_pin'; attemptsLeft: number }
   | { ok: false; reason: 'locked_out'; waitMs: number };
+
+export type OpenOutcome =
+  | { ok: true; game: unknown }
+  | { ok: false; reason: 'not_found' }
+  | { ok: false; reason: 'locked'; waitMs: number };
 
 type Deps = { parties: PartyRepository; limiter: RateLimiter; hasher: PinHasher; clock: Clock; newId: IdGenerator };
 
@@ -36,7 +40,7 @@ export class PartyService {
     if (typeof pin !== 'string' || !isPin(pin)) return { ok: false, reason: 'bad_pin' };
     const json = serialiseGame(game);
     if (!json) return { ok: false, reason: 'bad_game' };
-    if (!(await limiter.allow(`create:${requester}`, CREATE_LIMIT_PER_HOUR, HOUR))) return { ok: false, reason: 'slow_down' };
+    if (!(await limiter.allow(`create:${requester}`, CREATE_LIMIT_PER_HOUR, HOUR_MS))) return { ok: false, reason: 'slow_down' };
 
     const id = newId(PARTY_ID_LENGTH);
     const pinSalt = newId(16);
@@ -45,15 +49,12 @@ export class PartyService {
     return { ok: true, id };
   }
 
-  /** How long joining is paused for, or null if the party doesn't exist. */
-  async lockedFor(id: string): Promise<number | null> {
+  /** Opens a party for a phone. Without a session, says how long joining is paused for. */
+  async open(id: string, hasSession: boolean): Promise<OpenOutcome> {
     const party = await this.deps.parties.find(id);
-    return party ? Math.max(0, party.lockedUntil - this.deps.clock()) : null;
-  }
-
-  async load(id: string): Promise<unknown | null> {
-    const party = await this.deps.parties.find(id);
-    return party ? parseGame(party.game) : null;
+    if (!party) return { ok: false, reason: 'not_found' };
+    if (!hasSession) return { ok: false, reason: 'locked', waitMs: Math.max(0, party.lockedUntil - this.deps.clock()) };
+    return { ok: true, game: parseGame(party.game) };
   }
 
   async join(id: string, pin: unknown): Promise<JoinOutcome> {
@@ -92,6 +93,6 @@ export class PartyService {
 
   /** Nightly: delete parties nobody has touched for a while. */
   removeIdleParties() {
-    return this.deps.parties.removeIdleSince(this.deps.clock() - IDLE_PARTY_DAYS * DAY);
+    return this.deps.parties.removeIdleSince(this.deps.clock() - IDLE_PARTY_DAYS * DAY_MS);
   }
 }
