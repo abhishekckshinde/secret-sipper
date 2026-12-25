@@ -1,0 +1,12 @@
+.next/
+out/
+node_modules/
+next-env.d.ts
+package-lock.json
+playwright-report/
+test-results/
+src/content/
+src/data/
+tsconfig.json
+.wrangler/
+db/seed.sql

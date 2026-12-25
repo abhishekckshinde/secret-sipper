@@ -1,0 +1,36 @@
+{
+  // One Worker serves everything: the static export in out/ as assets, and
+  // /api/* from worker/index.ts. `run_worker_first` sends only the API paths
+  // through the Worker, so page and asset requests never count against the
+  // free plan's daily Worker request limit.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "secret-sipper",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "secret-sipper",
+      // Replace with the id printed by `npx wrangler d1 create secret-sipper`.
+      // Local dev (`wrangler dev`, `--local`) works without it.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  // Per-IP limit on the deck endpoint. Loose by design: Cloudflare counts per
+  // location, so this stops a scraper hammering the API, not a determined
+  // distributed bot (Bot Fight Mode handles those at the zone).
+  "ratelimits": [
+    {
+      "name": "DECK_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
+  "observability": { "enabled": true },
+}
