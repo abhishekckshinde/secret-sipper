@@ -33,13 +33,14 @@ npm run db:seed:local
 - `src/lib/game.ts`: every game rule as a pure function, unit-tested with a seeded random source.
 - `src/lib/fallbackDeck.ts`: the design's cards. It seeds D1 (`scripts/seed-sql.ts`) and is the deck the game plays if `/api/deck` is unreachable.
 - `src/components/useParty.ts`: state, timers and saving. The party is saved in the phone's localStorage only; names never reach the server.
-- `worker/index.ts`: `GET /api/deck` (active free cards, edge-cached for an hour, 60 requests a minute per IP). `wrangler.jsonc` routes only `/api/*` through the Worker, so pages never use the daily request quota.
+- `worker/index.ts`: `GET /api/deck` (active free cards, edge-cached for 5 minutes, 60 requests a minute per IP). `wrangler.jsonc` routes only `/api/*` through the Worker, so pages never use the daily request quota.
 
 ## Deploy
 
 Live at https://secretsipper.abhishekshinde.dev, with cards in the `secret-sipper` D1 database.
 
 - Release: `npx wrangler login` once per machine, then `npm run deploy`.
-- Card changes: `npm run db:seed:remote`. The API picks them up within about an hour (edge cache).
+- Card changes: add to the end of a list in `src/lib/fallbackDeck.ts`, then `npm run db:seed:remote`.
+  They are live within about 10 minutes (edge and browser caches).
 - `wrangler.jsonc` needs both the custom domain and the route: the zone has a wildcard route to
   the portfolio that would otherwise answer on this address.

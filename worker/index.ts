@@ -11,8 +11,8 @@ interface Env {
   DECK_LIMITER: RateLimit;
 }
 
-/** Edge cache for the deck. Admin saves (stage 2) purge it; until then it ages out. */
-const DECK_TTL_SECONDS = 3600;
+/** Edge cache for the deck: short, so new cards show up within minutes of a seed. */
+const DECK_TTL_SECONDS = 300;
 
 const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
   new Response(JSON.stringify(body), {
@@ -29,7 +29,10 @@ async function deck(request: Request, env: Env, ctx: ExecutionContext): Promise<
   if (!success) return json({ error: 'Too many requests' }, 429, { 'retry-after': '60' });
 
   const cache = caches.default;
-  const key = new Request(new URL('/api/deck', request.url).toString(), { method: 'GET' });
+  // The TTL is part of the key, so changing it never serves a copy stored under the old one.
+  const key = new Request(new URL(`/api/deck?ttl=${DECK_TTL_SECONDS}`, request.url).toString(), {
+    method: 'GET',
+  });
   const hit = await cache.match(key);
   if (hit) return hit;
 
@@ -41,7 +44,7 @@ async function deck(request: Request, env: Env, ctx: ExecutionContext): Promise<
   ).all<CardRow>();
 
   const response = json({ cards: results }, 200, {
-    // Browsers revalidate after 5 minutes; the edge keeps it for an hour.
+    // Browsers and the edge both keep it for 5 minutes.
     'cache-control': `public, max-age=300, s-maxage=${DECK_TTL_SECONDS}`,
   });
   ctx.waitUntil(cache.put(key, response.clone()));
