@@ -7,6 +7,18 @@
   "name": "secret-sipper",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // The only public address. workers.dev is off so search engines never see a
+  // second copy of the site.
+  //
+  // The custom domain creates the DNS record and certificate. The route is needed
+  // too: the zone has a wildcard route to the portfolio, and routes run before
+  // custom domains, so without a more specific one the portfolio answers here.
+  "routes": [
+    { "pattern": "secretsipper.abhishekshinde.dev", "custom_domain": true },
+    { "pattern": "secretsipper.abhishekshinde.dev/*", "zone_name": "abhishekshinde.dev" },
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
@@ -17,9 +29,8 @@
     {
       "binding": "DB",
       "database_name": "secret-sipper",
-      // Replace with the id printed by `npx wrangler d1 create secret-sipper`.
-      // Local dev (`wrangler dev`, `--local`) works without it.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // An identifier, not a secret: using it needs access to the Cloudflare account.
+      "database_id": "295a3072-8ff0-4f11-9f30-d9cf85c3077e",
     },
   ],
   // Per-IP limit on the deck endpoint. Loose by design: Cloudflare counts per

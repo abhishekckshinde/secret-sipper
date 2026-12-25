@@ -35,10 +35,11 @@ npm run db:seed:local
 - `src/components/useParty.ts`: state, timers and saving. The party is saved in the phone's localStorage only; names never reach the server.
 - `worker/index.ts`: `GET /api/deck` (active free cards, edge-cached for an hour, 60 requests a minute per IP). `wrangler.jsonc` routes only `/api/*` through the Worker, so pages never use the daily request quota.
 
-## First deploy
+## Deploy
 
-1. `npx wrangler login`
-2. `npx wrangler d1 create secret-sipper` and paste the printed id into `wrangler.jsonc`.
-3. `npm run db:migrate:remote && npm run db:seed:remote`
-4. `npm run deploy`
-5. In the Cloudflare dashboard, turn on Bot Fight Mode for the zone.
+Live at https://secretsipper.abhishekshinde.dev, with cards in the `secret-sipper` D1 database.
+
+- Release: `npx wrangler login` once per machine, then `npm run deploy`.
+- Card changes: `npm run db:seed:remote`. The API picks them up within about an hour (edge cache).
+- `wrangler.jsonc` needs both the custom domain and the route: the zone has a wildcard route to
+  the portfolio that would otherwise answer on this address.
