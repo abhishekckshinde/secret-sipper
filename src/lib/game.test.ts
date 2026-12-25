@@ -17,6 +17,7 @@ import {
   type DeckCard,
   type Player,
   type Settings,
+  type Table,
 } from './game';
 
 /** mulberry32: a seeded source so every deal in these tests is repeatable. */
@@ -71,6 +72,11 @@ describe('shuffle', () => {
 });
 
 describe('nameAll', () => {
+  it('never gives two players the same name', () => {
+    const named = nameAll(['Sam', 'Sam 2', 'sam', ''].map((name, i) => ({ id: `${i}`, name })));
+    expect(named.map((p) => p.name)).toEqual(['Sam', 'Sam 2', 'sam 3', 'Player 4']);
+  });
+
   it('fills blanks and numbers repeated names', () => {
     const named = nameAll([
       { id: 'a', name: ' Sam ' },
@@ -150,21 +156,63 @@ describe('late arrivals and leavers', () => {
     expect(out?.deck.length).toBe(start.length + 4);
   });
 
+  it('deals a late player cards the table has not seen', () => {
+    const start = deal(players(6), classic, FALLBACK_BANK, seeded(9));
+    for (let seed = 0; seed < 50; seed++) {
+      const out = addPlayer('Zoe', players(6), start, classic, FALLBACK_BANK, seeded(seed));
+      const old = new Set(start.map((c) => c.card?.id));
+      // Rules are few enough to run out, and then a repeat is fine.
+      const added = out?.deck.slice(start.length).filter((c) => c.card && c.kind !== 'rule');
+      expect(added?.some((c) => old.has(c.card?.id))).toBe(false);
+    }
+  });
+
+  const gifts = (...to: string[]): DeckCard[] => to.map((id) => ({ kind: 'gift', to: id }));
+  const table = (change: Partial<Table>): Table => ({
+    players: players(4),
+    deck: gifts('p1', 'p0', 'p1', 'p2'),
+    pos: 1,
+    phase: 'wrapped',
+    guess: null,
+    results: [],
+    dares: {},
+    ...change,
+  });
+
   it('removes a leaver’s unplayed cards and keeps the played ones', () => {
-    const deck: DeckCard[] = [
-      { kind: 'gift', to: 'p1' },
-      { kind: 'gift', to: 'p0' },
-      { kind: 'gift', to: 'p1' },
-      { kind: 'gift', to: 'p2' },
+    const out = removePlayer(
+      'p1',
+      table({ results: [{ to: 'p3', guess: 'p1', santa: 'p1' }], dares: { p1: 3, p2: 1 } })
+    );
+    expect(out?.table.deck.map((c) => c.to)).toEqual(['p1', 'p0', 'p2']);
+    expect(out?.table.results).toEqual([]);
+    expect(out?.table.dares).toEqual({ p2: 1 });
+    expect(out?.moved).toBe(false);
+  });
+
+  it('asks for a new guess when the accused leaves', () => {
+    const out = removePlayer('p3', table({ phase: 'own', guess: 'p3' }));
+    expect(out?.table).toMatchObject({ pos: 1, phase: 'guess', guess: null });
+  });
+
+  it('moves on when the giver on screen leaves', () => {
+    const results = [
+      { to: 'p1', guess: 'p0', santa: 'p2' },
+      { to: 'p0', guess: 'p2', santa: 'p3' },
     ];
-    const out = removePlayer('p1', players(4), deck, 1, [{ to: 'p3', guess: 'p1', santa: 'p1' }]);
-    expect(out?.deck.map((c) => c.to)).toEqual(['p1', 'p0', 'p2']);
-    expect(out?.results).toEqual([]);
-    expect(out?.hitCurrent).toBe(false);
+    const out = removePlayer('p3', table({ phase: 'result', guess: 'p2', results }));
+    expect(out?.table).toMatchObject({ pos: 2, phase: 'wrapped', guess: null });
+    expect(out?.moved).toBe(true);
+  });
+
+  it('ends on a real card when the last card leaves with its player', () => {
+    const out = removePlayer('p2', table({ pos: 3 }));
+    expect(out?.finished).toBe(true);
+    expect(out?.table.pos).toBe(2);
   });
 
   it('refuses to drop below the minimum table', () => {
-    expect(removePlayer('p0', players(3), [], 0, [])).toBeNull();
+    expect(removePlayer('p0', table({ players: players(3) }))).toBeNull();
   });
 });
 

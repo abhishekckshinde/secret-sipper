@@ -114,12 +114,14 @@ export function bankFromRows(rows: readonly CardRow[]): Bank {
     if (!row || typeof row.text !== 'string' || typeof row.kind !== 'string') continue;
     if (!isDealKind(row.kind) || (row.level !== 'mild' && row.level !== 'cheeky')) continue;
     const text = row.text.trim();
-    if (!text || !row.id) continue;
-    if (row.kind === 'timed' && !(row.seconds && row.seconds > 0)) continue;
-    if (row.kind === 'trick' && !row.answer) continue;
+    if (!text || typeof row.id !== 'string' || !row.id) continue;
+    const answer = typeof row.answer === 'string' ? row.answer : '';
+    const seconds = typeof row.seconds === 'number' && row.seconds > 0 ? row.seconds : 0;
+    if (row.kind === 'timed' && !seconds) continue;
+    if (row.kind === 'trick' && !answer) continue;
     const card: CardText = { id: row.id, kind: row.kind, text, level: row.level };
-    if (row.answer) card.answer = row.answer;
-    if (row.seconds) card.seconds = row.seconds;
+    if (answer) card.answer = answer;
+    if (seconds) card.seconds = seconds;
     bank[row.kind].push(card);
   }
   return bank;
