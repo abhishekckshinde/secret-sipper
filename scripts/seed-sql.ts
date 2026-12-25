@@ -1,6 +1,6 @@
 /**
- * Writes db/seed.sql from the bundled deck, so D1 starts with exactly the
- * cards the design shipped. Upserts by id: re-running it restores edited seed
+ * Writes db/seed.sql from the bundled deck, so D1 holds the same
+ * cards as the site. Upserts by id: re-running it restores edited seed
  * cards' text but leaves admin-added cards and the `active` flag alone.
  *
  *   npm run db:seed:local    (or :remote)

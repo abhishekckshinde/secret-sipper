@@ -1,7 +1,10 @@
 /**
  * The bundled question bank: the seed for D1 (scripts/seed-sql.ts) and the
  * deck the game falls back to when /api/deck is unreachable (next dev, or an
- * outage). Copied verbatim from the Secret Sipper design.
+ * outage). Started from the Secret Sipper design's cards.
+ *
+ * Ids come from position, so add new cards at the END of a list. Inserting or
+ * removing one mid-list renumbers the rest and a re-seed would mix them up.
  *
  * Row shapes, as in the design: [text], [text, 1] for a cheeky card,
  * [text, cheeky, answer] for trick questions, [text, cheeky, seconds] for
@@ -36,6 +39,27 @@ const CARDS: Record<DealKind, readonly Row[]> = {
     ['…hidden the alcohol when family came over.', 1],
     ["…had a crush on a friend's cousin at a wedding.", 1],
     ['…taken a video call from my parents while tipsy.', 1],
+    ['…clapped when the plane landed.'],
+    ['…read a message, replied in my head, then got annoyed they never wrote back.'],
+    ['…waved back at someone who was waving at the person behind me.'],
+    ['…joined a work call from bed with a good shirt on top.'],
+    ['…taken the hotel soap, then the shampoo, then had a long look at the towels.'],
+    ['…googled how to spell a word I use every day.'],
+    ['…swirled a glass of wine and nodded, with no idea what I was tasting.'],
+    ['…said "we must catch up soon" and hoped we never would.'],
+    ["…laughed at a joke I didn't get, then been asked to explain it."],
+    ['…eaten something off the floor because nobody saw.'],
+    ['…blamed a smell on a dog, a child or a chair.'],
+    ['…gone to a wedding purely for the food.'],
+    ['…told the hairdresser I loved it, then nearly cried in the car.'],
+    ['…hidden the good snacks from my own guests.'],
+    ['…cropped a friend out of a photo because I looked great in it.'],
+    ['…liked a three-year-old photo at 2am by accident.', 1],
+    ['…saved someone in my phone under a fake name.', 1],
+    ['…sent a screenshot to the person it was about.', 1],
+    ['…planned an escape route in the middle of a date.', 1],
+    ['…gone back to an ex\'s place "just to pick up a jumper".', 1],
+    ['…looked up a date online, then acted surprised by everything they told me.', 1],
   ],
   likely: [
     ['…turn up two hours late and say "traffic".'],
@@ -56,6 +80,16 @@ const CARDS: Record<DealKind, readonly Row[]> = {
     ['…send a text tonight they regret tomorrow.', 1],
     ['…have a shaadi profile they never told us about.', 1],
     ['…have a secret admirer in this room.', 1],
+    ['…survive a zombie attack, then trip over their own shoes.'],
+    ['…type "hahaha" with a completely straight face.'],
+    ['…get lost with the map open.'],
+    ['…talk their way out of a parking fine.'],
+    ['…adopt a dog after two drinks.'],
+    ['…go viral for something embarrassing.'],
+    ['…google the answer and claim they knew it all along.'],
+    ['…be asleep on the couch before midnight.'],
+    ['…fall in love with the bartender by the second round.', 1],
+    ['…be back with their ex by Sunday.', 1],
   ],
   truth: [
     ["What's the biggest thing you've never told your parents about life here?"],
@@ -76,6 +110,23 @@ const CARDS: Record<DealKind, readonly Row[]> = {
     ['Who here would you pick as your plus-one to a family wedding?', 1],
     ['Which chat on your phone would you least like your mum to read?', 1],
     ["What's the most filmi thing you've done for love?", 1],
+    ["What's the pettiest reason you've stopped talking to someone?"],
+    ['If your screen time were read out right now, which app would embarrass you most?'],
+    ['Which of your opinions would start a fight in this room?'],
+    ["What's the most you've paid for something you used once?"],
+    ['If this group were a family, who would be the disappointing cousin?'],
+    ["What's the silliest thing you believed until you were far too old?"],
+    ["What do you do when you're home alone that would stop the second someone walked in?"],
+    ['Which skill on your CV is a complete lie?'],
+    ["What's the longest you've kept a small lie going, and what was it about?"],
+    ['If your parents left you a one-star review, what would it say?'],
+    ['Which song would ruin your reputation if it came on shuffle right now?'],
+    ['What are you weirdly competitive about?'],
+    ["What's the worst chat-up line that has actually worked on you?", 1],
+    ["What's the fastest you've gone off someone, and what did they do?", 1],
+    ['Whose Instagram do you check but would never admit to?', 1],
+    ['If your exes held a meeting about you, what would they all agree on?', 1],
+    ['Which of your red flags do you pass off as a personality?', 1],
   ],
   dare: [
     ['Say "pass me the chips" as a dramatic film villain. Pause for effect.'],
@@ -94,6 +145,10 @@ const CARDS: Record<DealKind, readonly Row[]> = {
     ['Re-create a romantic song scene around the nearest pole, plant or person who agrees.', 1],
     ['Message a cousin "I have some news". Show the group the reply.', 1],
     ['Let the group pick a photo for your WhatsApp picture. Keep it up for a day.', 1],
+    ['Explain the internet to the group as if they have just arrived from the year 1800.'],
+    ['Give a weather report for this room, person by person.'],
+    ['Whisper everything you say until your next turn.'],
+    ['Read out a one-star review of your worst date ever. No names.', 1],
   ],
   trick: [
     ['How many months have 28 days?', 0, 'All 12 of them.'],
@@ -176,6 +231,84 @@ const CARDS: Record<DealKind, readonly Row[]> = {
       1,
       'Scrolling on your phone.',
     ],
+    ['A farmer has 17 sheep. All but 9 run away. How many are left?', 0, '9.'],
+    ["What has keys but can't open a single door?", 0, 'A piano.'],
+    [
+      'You have one match and walk into a dark room with a candle, a lamp and a stove. What do you light first?',
+      0,
+      'The match.',
+    ],
+    ['The more of them you take, the more you leave behind. What are they?', 0, 'Footsteps.'],
+    ["Priya's father has four daughters: North, South, East and who?", 0, 'Priya.'],
+    [
+      'How many letters are there in "the alphabet"?',
+      0,
+      '11. Three in "the", eight in "alphabet".',
+    ],
+    ['Which word is always spelled incorrectly?', 0, 'Incorrectly.'],
+    [
+      'Which is wider: Australia or the Moon?',
+      0,
+      'Australia. It is about 4,000 km across, and the Moon is about 3,500 km.',
+    ],
+    ['What breaks the moment you say its name?', 0, 'Silence.'],
+    ['You have to give it to someone before you can keep it. What is it?', 0, 'Your word.'],
+    [
+      'Before Mount Everest was discovered, what was the tallest mountain in the world?',
+      0,
+      'Mount Everest. It was still there.',
+    ],
+    [
+      'How many times do you write the digit 9 when counting from 1 to 100?',
+      0,
+      '20. Everyone forgets the nineties.',
+    ],
+    [
+      'Two mothers and two daughters share three samosas and get one each. How?',
+      0,
+      'They are a grandmother, a mother and a daughter.',
+    ],
+    [
+      'A doctor gives you three pills and says to take one every half hour. How long do they last?',
+      0,
+      'One hour. You take the first one straight away.',
+    ],
+    ['What has a neck but no head, and gets more popular as the night goes on?', 0, 'A bottle.'],
+    [
+      'Which board game began in India as a lesson in good and bad karma?',
+      0,
+      'Snakes and ladders.',
+    ],
+    [
+      'It is long, it is hard, and Dad gets upset if anyone else touches it. What is it?',
+      1,
+      'The TV remote.',
+    ],
+    [
+      'You slide it in, wiggle it about, and swear when you are too drunk to find the hole. What is it?',
+      1,
+      'Your house key.',
+    ],
+    [
+      'You lie back, open wide, and hope it is over quickly. Then you pay. What is it?',
+      1,
+      'A trip to the dentist.',
+    ],
+    [
+      'Two people, one bed, a lot of grunting, and someone yells "wrong hole!" What are they doing?',
+      1,
+      'Building flat-pack furniture.',
+    ],
+    [
+      'Everyone here has had it in their hands tonight, and it is a bit sticky by now. What is it?',
+      1,
+      'This phone.',
+    ],
+    [
+      'You take it out at night, it smells, and you argue about whose turn it is. What is it?',
+      1,
+      'The bin.',
+    ],
   ],
   first: [
     ['…an Indian city that has changed its name.'],
@@ -255,6 +388,10 @@ const CARDS: Record<DealKind, readonly Row[]> = {
     ['Excuses for not being married yet', 1],
     ['Filmi ways to say I love you', 1],
     ['Things you hide when parents visit', 1],
+    ['Things you say to end a phone call'],
+    ['Excuses for being late'],
+    ['Reasons to leave a party early'],
+    ['Red flags on a first date', 1],
   ],
   water: [['Everyone has a glass of water. Pass the snacks, and nobody is allowed to say no.']],
 };
