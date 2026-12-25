@@ -4,6 +4,7 @@
  * reaches this Worker, so pages cost nothing against the free request quota.
  */
 import type { CardRow } from '../src/lib/cards.ts';
+import { clientKey } from '../src/lib/clientKey.ts';
 
 interface Env {
   ASSETS: Fetcher;
@@ -17,23 +18,32 @@ const DECK_TTL_SECONDS = 300;
 const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', ...headers },
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+      'cross-origin-resource-policy': 'same-origin',
+      ...headers,
+    },
   });
 
 async function deck(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, { allow: 'GET' });
 
   // Per-IP limit before any cache or DB work, so a flood stays cheap.
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  const { success } = await env.DECK_LIMITER.limit({ key: ip });
+  const key = clientKey(request.headers.get('cf-connecting-ip'));
+  const { success } = await env.DECK_LIMITER.limit({ key });
   if (!success) return json({ error: 'Too many requests' }, 429, { 'retry-after': '60' });
 
   const cache = caches.default;
   // The TTL is part of the key, so changing it never serves a copy stored under the old one.
-  const key = new Request(new URL(`/api/deck?ttl=${DECK_TTL_SECONDS}`, request.url).toString(), {
-    method: 'GET',
-  });
-  const hit = await cache.match(key);
+  const cacheKey = new Request(
+    new URL(`/api/deck?ttl=${DECK_TTL_SECONDS}`, request.url).toString(),
+    {
+      method: 'GET',
+    }
+  );
+  const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
   const { results } = await env.DB.prepare(
@@ -47,7 +57,7 @@ async function deck(request: Request, env: Env, ctx: ExecutionContext): Promise<
     // Browsers and the edge both keep it for 5 minutes.
     'cache-control': `public, max-age=300, s-maxage=${DECK_TTL_SECONDS}`,
   });
-  ctx.waitUntil(cache.put(key, response.clone()));
+  ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }
 

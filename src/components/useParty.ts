@@ -344,13 +344,11 @@ export function useParty() {
         }),
       removeLate: (id: string) =>
         patch((prev) => {
-          const out = removePlayer(id, prev.players, prev.deck, prev.pos, prev.results);
+          const out = removePlayer(id, prev);
           if (!out) return {};
           return {
-            players: out.players,
-            deck: out.deck,
-            results: out.results,
-            ...(out.hitCurrent ? { phase: 'wrapped' as const, guess: null, timer: null } : {}),
+            ...out.table,
+            ...(out.moved ? { timer: null, fresh: false } : {}),
             ...(out.finished ? { screen: 'end' as const, sheet: null } : {}),
           };
         }),

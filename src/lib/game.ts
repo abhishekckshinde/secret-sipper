@@ -113,13 +113,13 @@ export function blankPlayers(count: number, rand: Rand = Math.random): Player[] 
 
 /** Blank names become "Player 3"; repeats become "Sam 2", so every guess button is unambiguous. */
 export function nameAll(players: readonly Player[]): Player[] {
-  const seen = new Map<string, number>();
+  const taken = new Set<string>();
   return players.map((player, i) => {
-    let name = player.name.trim() || `Player ${i + 1}`;
-    const key = name.toLowerCase();
-    const count = (seen.get(key) ?? 0) + 1;
-    seen.set(key, count);
-    if (count > 1) name += ` ${count}`;
+    const base = player.name.trim() || `Player ${i + 1}`;
+    let name = base;
+    // Count up until it is free: "Sam 2" may be a name someone typed.
+    for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;
+    taken.add(name.toLowerCase());
     return { ...player, name };
   });
 }
@@ -139,11 +139,13 @@ interface DealContext {
   /** Players still owed a personal card this round. */
   turn: string[];
   ids: string[];
+  /** Cards already in the deck: skipped until their kind runs out. */
+  used: ReadonlySet<string>;
   last?: DealKind;
 }
 
-function context(ids: string[]): DealContext {
-  return { bag: [], pool: {}, turn: [], ids };
+function context(ids: string[], used: ReadonlySet<string> = new Set()): DealContext {
+  return { bag: [], pool: {}, turn: [], ids, used };
 }
 
 function draw(ctx: DealContext, bank: Bank, level: Level, rand: Rand): DeckCard | null {
@@ -154,7 +156,9 @@ function draw(ctx: DealContext, bank: Bank, level: Level, rand: Rand): DeckCard 
     if (!kind || (kind === ctx.last && tries < 30)) continue;
     let pool = ctx.pool[kind];
     if (!pool?.length) {
-      pool = shuffle(usable(bank, kind, level), rand);
+      const all = usable(bank, kind, level);
+      const unseen = all.filter((card) => !ctx.used.has(card.id));
+      pool = shuffle(unseen.length ? unseen : all, rand);
       ctx.pool[kind] = pool;
     }
     const card = pool.pop();
@@ -238,40 +242,61 @@ export function addPlayer(
   if (!name.trim() || players.length >= MAX_PLAYERS) return null;
   const player = { id: uid(rand), name: name.slice(0, NAME_MAX) };
   const all = nameAll([...players, player]);
-  const ctx = context(all.map((p) => p.id));
+  const used = new Set(deck.flatMap((c) => (c.card ? [c.card.id] : [])));
+  const ctx = context(
+    all.map((p) => p.id),
+    used
+  );
   return { players: all, deck: [...deck, ...segment(player.id, settings, bank, ctx, rand)] };
 }
 
-export interface Removal {
+/** The parts of a party that change when someone leaves. */
+export interface Table {
   players: Player[];
   deck: DeckCard[];
+  pos: number;
+  phase: Phase;
+  guess: string | null;
   results: GiftResult[];
-  /** The current card was theirs, so it has gone and the next one must start wrapped. */
-  hitCurrent: boolean;
+  dares: Record<string, number>;
+}
+
+export interface Removal {
+  table: Table;
+  /** The table moved to a different card, so any running timer is over. */
+  moved: boolean;
   /** Nothing is left to play. */
   finished: boolean;
 }
 
 /**
- * Someone leaves: their unplayed cards and gift go, and so do gift results
- * they were part of. Cards already played stay, so `pos` still points at the
- * same place.
+ * Someone leaves: their unplayed cards and gift go, and so do their dares and
+ * the gift results they were part of. Cards already played stay, so `pos`
+ * still points at the same place.
  */
-export function removePlayer(
-  id: string,
-  players: readonly Player[],
-  deck: readonly DeckCard[],
-  pos: number,
-  results: readonly GiftResult[]
-): Removal | null {
+export function removePlayer(id: string, table: Table): Removal | null {
+  const { players, deck, pos, phase, guess, results, dares } = table;
   if (players.length <= MIN_PLAYERS) return null;
-  const rest = deck.slice(pos).filter((c) => c.to !== id);
+  const theirs = deck[pos]?.to === id;
+  // The result on screen names them as the giver. That gift is over, so move on.
+  const revealed = !theirs && phase === 'result' && results.at(-1)?.santa === id;
+  const moved = theirs || revealed;
+  const next = revealed ? pos + 1 : pos;
+  const left = [...deck.slice(0, next), ...deck.slice(next).filter((c) => c.to !== id)];
+  const accused = !moved && phase === 'own' && guess === id;
   return {
-    players: players.filter((p) => p.id !== id),
-    deck: [...deck.slice(0, pos), ...rest],
-    results: results.filter((r) => r.to !== id && r.santa !== id),
-    hitCurrent: deck[pos]?.to === id,
-    finished: rest.length === 0,
+    table: {
+      players: players.filter((p) => p.id !== id),
+      deck: left,
+      // Stay on a real card even when the party is over, so it can be resumed.
+      pos: Math.max(0, Math.min(next, left.length - 1)),
+      phase: moved ? 'wrapped' : accused ? 'guess' : phase,
+      guess: moved || accused ? null : guess,
+      results: results.filter((r) => r.to !== id && r.santa !== id),
+      dares: Object.fromEntries(Object.entries(dares).filter(([player]) => player !== id)),
+    },
+    moved,
+    finished: next >= left.length,
   };
 }
 
