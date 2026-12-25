@@ -1,0 +1,708 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens: the only place colours, type, radii, shadows and motion are
+   defined (same rule as portfolio-web, ARCHITECTURE.md §5). Values come from
+   the Secret Sipper design canvas. Components use the utilities these names
+   generate (bg-surface, text-berry, shadow-button…) or the component classes
+   further down; no component holds a colour literal.
+
+   Light only: the design is a warm, lit party table and has no dark variant.
+   Contrast: ink #2b0f3a is 15.6:1 on surface; berry #a3155f is 7.2:1 on
+   surface; white on the mango button is 4.6:1 at its darkest stop and the
+   label is 19px extra-bold (large text, 3:1 needed).
+   --------------------------------------------------------------------------- */
+@theme {
+  /* --- ink, grounds, surfaces --- */
+  --color-ink: #2b0f3a;
+  --color-ink-soft: rgb(43 15 58 / 0.24);
+  --color-line: rgb(43 15 58 / 0.16);
+  --color-line-faint: rgb(43 15 58 / 0.1);
+  --color-switch-off: rgb(43 15 58 / 0.22);
+  --color-surface: #fffafc;
+  --color-cream: #fff8f4;
+  --color-ground-1: #fffbf5;
+  --color-ground-2: #fff3f4;
+  --color-ground-3: #f3f1ff;
+  --color-glow-rose: rgb(255 150 180 / 0.3);
+  --color-glow-amber: rgb(255 196 120 / 0.3);
+  --color-glass: rgb(255 255 255 / 0.7);
+  --color-glass-strong: rgb(255 255 255 / 0.75);
+  --color-scrim: rgb(60 30 70 / 0.38);
+  --color-fade: #fff4f6;
+  --color-card-top: #ffffff;
+  --color-card-bottom: #fff1ec;
+
+  /* --- accents --- */
+  --color-berry: #a3155f;
+  --color-magenta: #c9307c;
+  --color-mango-1: #c2307f;
+  --color-mango-2: #d2452b;
+  --color-title-1: #8a3fb8;
+  --color-title-2: #c9307c;
+  --color-title-3: #db5230;
+  --color-close-1: #d61f56;
+  --color-close-2: #8e1aa0;
+  --color-answer-rule: #d61f56;
+  --color-focus: #3a6fe0;
+  --color-chip-1: rgb(255 221 150 / 0.55);
+  --color-chip-2: rgb(255 178 178 / 0.45);
+  --color-count-1: rgb(255 214 140 / 0.6);
+  --color-count-2: rgb(255 170 190 / 0.5);
+
+  /* --- timer ring --- */
+  --color-ring-track: #f0dde4;
+  --color-ring-1: #ff8a3d;
+  --color-ring-2: #c2187a;
+
+  /* --- ribbons and bows --- */
+  --color-gold-1: #ffe9a3;
+  --color-gold-2: #f2a531;
+  --color-gold-edge: #b06f1c;
+  --color-gold-hero: #ffe08a;
+  --color-plum-1: #c6a4f2;
+  --color-plum-2: #9474da;
+  --color-plum-edge: #6442a8;
+  --color-bow-shade: rgb(0 0 0 / 0.14);
+  --color-bow-shadow: rgb(80 30 90 / 0.18);
+
+  /* --- wrapping paper: white marks over a two- or three-stop ground --- */
+  --color-paper-mark: rgb(255 255 255 / 0.55);
+  --color-paper-mark-soft: rgb(255 255 255 / 0.38);
+  --color-paper-stripe: rgb(255 255 255 / 0.42);
+  --color-hero-mark: rgb(255 255 255 / 0.6);
+  --color-sheen: rgb(255 255 255 / 0.42);
+  --color-never-1: #ffb3c0;
+  --color-never-2: #ffd3b0;
+  --color-likely-1: #ffe5a3;
+  --color-likely-2: #ffc6a0;
+  --color-truth-1: #b5cbff;
+  --color-truth-2: #ddc2ff;
+  --color-dare-1: #ffaecf;
+  --color-dare-2: #ffc4aa;
+  --color-trick-1: #f6b5df;
+  --color-trick-2: #c5bbff;
+  --color-first-1: #ffe0a0;
+  --color-first-2: #ffb7cc;
+  --color-timed-1: #a9e4ee;
+  --color-timed-2: #bcc6ff;
+  --color-mission-1: #bfb2e6;
+  --color-mission-2: #e2c6f2;
+  --color-rule-1: #ffc6da;
+  --color-rule-2: #e2c0f5;
+  --color-round-1: #ffd0b5;
+  --color-round-2: #f9b3ce;
+  --color-water-1: #b3d5ff;
+  --color-water-2: #bbf0f2;
+  --color-gift-1: #ffe8a8;
+  --color-gift-2: #ffc7b5;
+  --color-gift-3: #f3b4d8;
+  --color-hero-lilac-1: #c3c2ff;
+  --color-hero-lilac-2: #e3c4ff;
+  --color-hero-peach-1: #ffe3a0;
+  --color-hero-peach-2: #ffc2a3;
+  --color-hero-pink-1: #ffb9cb;
+  --color-hero-pink-2: #f5a6cf;
+
+  /* --- the two drinks on the home screen --- */
+  --color-drink-a1: #ffe27a;
+  --color-drink-a2: #ff7a45;
+  --color-drink-b1: #ff9ac2;
+  --color-drink-b2: #d61f78;
+  --color-glass-edge: #6b3a78;
+  --color-spark: #e8832b;
+
+  /* --- confetti --- */
+  --color-confetti-1a: #ffe08a;
+  --color-confetti-1b: #ff9a4d;
+  --color-confetti-2a: #ff8db8;
+  --color-confetti-2b: #d61f78;
+  --color-confetti-3a: #9c8bff;
+  --color-confetti-3b: #5a2ee5;
+  --color-confetti-4a: #8fe9f5;
+  --color-confetti-4b: #3a8dff;
+
+  /* --- elevation --- */
+  --shadow-button: 0 8px 18px rgb(200 60 90 / 0.22);
+  --shadow-close: 0 8px 18px rgb(142 26 160 / 0.3);
+  --shadow-card: 0 22px 44px rgb(80 30 90 / 0.16);
+  --shadow-wrapped: 0 22px 44px rgb(80 30 90 / 0.16), inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+  --shadow-tile: 0 14px 30px rgb(80 30 90 / 0.16);
+  --shadow-tag: 0 10px 22px rgb(80 30 90 / 0.18);
+  --shadow-key: 0 3px 10px rgb(43 15 58 / 0.12);
+  --shadow-knob: 0 2px 6px rgb(20 4 34 / 0.4);
+  --shadow-picked: 0 0 0 3px #ffffff, 0 0 0 6px #c9307c;
+
+  /* --- type ---
+     next/font sets --font-bagel and --font-figtree on <html> (layout.tsx). */
+  --font-display: var(--font-bagel), 'Arial Black', sans-serif;
+  --font-body: var(--font-figtree), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-hero: 76px;
+  --text-hero--line-height: 0.9;
+  --text-ending: 48px;
+  --text-ending--line-height: 1;
+  --text-title: 44px;
+  --text-title--line-height: 0.95;
+  --text-clock: 52px;
+  --text-clock--line-height: 1;
+  --text-count: 46px;
+  --text-count--line-height: 1;
+  --text-card: 35px;
+  --text-card--line-height: 1.15;
+  --text-tag: 34px;
+  --text-tag--line-height: 1.05;
+  --text-sheet: 32px;
+  --text-sheet--line-height: 1;
+  --text-kind: 29px;
+  --text-kind--line-height: 1.05;
+  --text-answer: 27px;
+  --text-answer--line-height: 1.18;
+  --text-level: 25px;
+  --text-level--line-height: 1.1;
+  --text-prompt: 24px;
+  --text-prompt--line-height: 1.2;
+  --text-award: 23px;
+  --text-award--line-height: 1.1;
+  --text-choice: 22px;
+  --text-choice--line-height: 1.1;
+  --text-who: 20px;
+  --text-who--line-height: 1.3;
+  --text-lead: 19px;
+  --text-lead--line-height: 1.4;
+  --text-ui: 18px;
+  --text-ui--line-height: 1.35;
+  --text-body: 17px;
+  --text-body--line-height: 1.4;
+  --text-note: 16px;
+  --text-note--line-height: 1.4;
+  --text-small: 15px;
+  --text-small--line-height: 1.35;
+  --text-fine: 14px;
+  --text-fine--line-height: 1.4;
+
+  /* --- radii --- */
+  --radius-field: 12px;
+  --radius-button: 14px;
+  --radius-tile: 18px;
+  --radius-sheet: 24px;
+  --radius-card: 26px;
+
+  --container-table: 480px;
+
+  /* --- motion --- */
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-rise: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  --ease-deal: cubic-bezier(0.2, 0.85, 0.3, 1);
+  --ease-knob: cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  --animate-fade: fade 0.25s;
+  --animate-sheet-up: sheet-up 0.42s cubic-bezier(0.2, 0.95, 0.3, 1);
+  --animate-deal: deal 0.62s var(--ease-deal) backwards;
+  --animate-sheen: sheen 4.6s ease-in-out infinite;
+  --animate-wiggle: wiggle 3.6s ease-in-out infinite;
+  --animate-hint: hint 1.8s ease-in-out infinite;
+  --animate-float: float 4.2s ease-in-out infinite;
+  --animate-drift: drift 17s ease-in-out infinite;
+  --animate-drift-2: drift-2 21s ease-in-out infinite;
+  --animate-clink-l: clink-l 3.8s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  --animate-clink-r: clink-r 3.8s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  --animate-spark: spark 3.8s ease-out infinite;
+  --animate-beat: beat 1s ease-in-out infinite;
+  --animate-shake: shake 0.12s linear 5;
+  --animate-pop-in: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  --animate-rise: rise 0.4s backwards;
+  --animate-rise-late: rise 0.5s 0.5s var(--ease-rise) backwards;
+  --animate-swap: swap 0.38s var(--ease-rise);
+  --animate-paper-l: paper-l 0.95s cubic-bezier(0.5, 0, 0.6, 1) both;
+  --animate-paper-r: paper-r 0.95s cubic-bezier(0.5, 0, 0.6, 1) both;
+  --animate-rib-up: rib-up 0.5s cubic-bezier(0.5, 0, 0.8, 0.5) both;
+  --animate-rib-side: rib-side 0.5s cubic-bezier(0.5, 0, 0.8, 0.5) both;
+  --animate-bow-up: bow-up 0.7s cubic-bezier(0.4, 0, 0.7, 0.6) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes deal {
+  0% {
+    opacity: 0;
+    transform: translateY(70vh) rotate(14deg) scale(0.86);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-12px) rotate(-1.6deg) scale(1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  85%,
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+@keyframes wiggle {
+  0%,
+  72%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  78% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  84% {
+    transform: rotate(6deg) scale(1.06);
+  }
+  90% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes hint {
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.75;
+  }
+}
+@keyframes paper-l {
+  0%,
+  30% {
+    transform: none;
+  }
+  42% {
+    transform: translateX(3%) rotate(1deg);
+  }
+  100% {
+    transform: translateX(-118%) rotate(-16deg);
+  }
+}
+@keyframes paper-r {
+  0%,
+  30% {
+    transform: none;
+  }
+  42% {
+    transform: translateX(-3%) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(118%) rotate(16deg);
+  }
+}
+@keyframes rib-up {
+  0%,
+  18% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-115%);
+  }
+}
+@keyframes rib-side {
+  0%,
+  18% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(112%);
+  }
+}
+@keyframes bow-up {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.28) rotate(-5deg);
+  }
+  100% {
+    transform: translateY(-420px) rotate(38deg) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateX(50px) rotate(3deg);
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.07);
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translate(12%, 9%) scale(1.2);
+  }
+}
+@keyframes drift-2 {
+  50% {
+    transform: translate(-14%, -8%) scale(1.15);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes clink-l {
+  0%,
+  30%,
+  78%,
+  100% {
+    transform: translateX(-12px) rotate(-5deg);
+  }
+  46%,
+  56% {
+    transform: translateX(5px) rotate(11deg);
+  }
+}
+@keyframes clink-r {
+  0%,
+  30%,
+  78%,
+  100% {
+    transform: translateX(12px) rotate(5deg);
+  }
+  46%,
+  56% {
+    transform: translateX(-5px) rotate(-11deg);
+  }
+}
+@keyframes spark {
+  0%,
+  43% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  49% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-6vh) rotate(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(104vh) rotate(var(--spin, 540deg));
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  button {
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.18s var(--ease-spring),
+      filter 0.18s;
+  }
+  button:hover {
+    filter: brightness(1.04);
+  }
+  button:active {
+    transform: scale(0.95);
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  a {
+    color: var(--color-berry);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* The plum-to-orange gradient on every big title. */
+  .gradient-title {
+    background: linear-gradient(
+      100deg,
+      var(--color-title-1),
+      var(--color-title-2) 50%,
+      var(--color-title-3)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  /* Children rise in one after another as a screen opens. */
+  .stagger > * {
+    animation: rise 0.5s var(--ease-rise) backwards;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 0.24s;
+  }
+  .stagger > *:nth-child(n + 6) {
+    animation-delay: 0.3s;
+  }
+  .pop-children > * {
+    animation: pop 0.32s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  }
+
+  /* --- wrapping paper ---
+     A kind class sets the three ground stops, a pattern class sets the white
+     marks; `.paper` paints them. Kinds map to classes in kindStyles.ts. */
+  .paper {
+    background:
+      var(--paper-pattern), linear-gradient(150deg, var(--paper-1), var(--paper-2), var(--paper-3));
+  }
+  .pattern-dots {
+    --paper-pattern:
+      radial-gradient(
+          circle at 12px 12px,
+          var(--color-paper-mark) 2.5px,
+          transparent 3.2px 6px,
+          var(--color-paper-mark) 6.6px 8.6px,
+          transparent 9.3px
+        )
+        0 0 / 48px 48px,
+      radial-gradient(
+          circle at 36px 36px,
+          var(--color-paper-mark) 2.5px,
+          transparent 3.2px 6px,
+          var(--color-paper-mark) 6.6px 8.6px,
+          transparent 9.3px
+        )
+        0 0 / 48px 48px;
+  }
+  .pattern-zig {
+    --paper-pattern:
+      linear-gradient(135deg, var(--color-paper-mark) 25%, transparent 25%) -22px 0 / 44px 44px,
+      linear-gradient(225deg, var(--color-paper-mark) 25%, transparent 25%) -22px 0 / 44px 44px,
+      linear-gradient(315deg, var(--color-paper-mark) 25%, transparent 25%) 0 0 / 44px 44px,
+      linear-gradient(45deg, var(--color-paper-mark) 25%, transparent 25%) 0 0 / 44px 44px;
+  }
+  .pattern-arcs {
+    --paper-pattern: radial-gradient(
+        circle at 50% 100%,
+        var(--color-paper-mark) 6px,
+        transparent 6.8px 12px,
+        var(--color-paper-mark) 12.8px 15px,
+        transparent 15.8px 20px,
+        var(--color-paper-mark) 20.8px 22.5px,
+        transparent 23.2px
+      )
+      0 0 / 52px 28px;
+  }
+  .pattern-check {
+    --paper-pattern:
+      linear-gradient(90deg, var(--color-paper-mark-soft) 50%, transparent 50%) 0 0 / 44px 44px,
+      linear-gradient(var(--color-paper-mark-soft) 50%, transparent 50%) 0 0 / 44px 44px;
+  }
+  .pattern-stripe {
+    --paper-pattern: repeating-linear-gradient(
+      45deg,
+      var(--color-paper-stripe) 0 14px,
+      transparent 14px 32px
+    );
+  }
+  .pattern-hero {
+    --paper-pattern:
+      radial-gradient(
+          circle at 10px 10px,
+          var(--color-hero-mark) 2px,
+          transparent 2.6px 5px,
+          var(--color-hero-mark) 5.6px 7px,
+          transparent 7.6px
+        )
+        0 0 / 40px 40px,
+      radial-gradient(
+          circle at 30px 30px,
+          var(--color-hero-mark) 2px,
+          transparent 2.6px 5px,
+          var(--color-hero-mark) 5.6px 7px,
+          transparent 7.6px
+        )
+        0 0 / 40px 40px;
+  }
+
+  .paper-never {
+    --paper-1: var(--color-never-1);
+    --paper-2: var(--color-never-2);
+    --paper-3: var(--color-never-2);
+  }
+  .paper-likely {
+    --paper-1: var(--color-likely-1);
+    --paper-2: var(--color-likely-2);
+    --paper-3: var(--color-likely-2);
+  }
+  .paper-truth {
+    --paper-1: var(--color-truth-1);
+    --paper-2: var(--color-truth-2);
+    --paper-3: var(--color-truth-2);
+  }
+  .paper-dare {
+    --paper-1: var(--color-dare-1);
+    --paper-2: var(--color-dare-2);
+    --paper-3: var(--color-dare-2);
+  }
+  .paper-trick {
+    --paper-1: var(--color-trick-1);
+    --paper-2: var(--color-trick-2);
+    --paper-3: var(--color-trick-2);
+  }
+  .paper-first {
+    --paper-1: var(--color-first-1);
+    --paper-2: var(--color-first-2);
+    --paper-3: var(--color-first-2);
+  }
+  .paper-timed {
+    --paper-1: var(--color-timed-1);
+    --paper-2: var(--color-timed-2);
+    --paper-3: var(--color-timed-2);
+  }
+  .paper-mission {
+    --paper-1: var(--color-mission-1);
+    --paper-2: var(--color-mission-2);
+    --paper-3: var(--color-mission-2);
+  }
+  .paper-rule {
+    --paper-1: var(--color-rule-1);
+    --paper-2: var(--color-rule-2);
+    --paper-3: var(--color-rule-2);
+  }
+  .paper-round {
+    --paper-1: var(--color-round-1);
+    --paper-2: var(--color-round-2);
+    --paper-3: var(--color-round-2);
+  }
+  .paper-water {
+    --paper-1: var(--color-water-1);
+    --paper-2: var(--color-water-2);
+    --paper-3: var(--color-water-2);
+  }
+  .paper-gift {
+    --paper-1: var(--color-gift-1);
+    --paper-2: var(--color-gift-2);
+    --paper-3: var(--color-gift-3);
+  }
+  .paper-hero-lilac {
+    --paper-1: var(--color-hero-lilac-1);
+    --paper-2: var(--color-hero-lilac-2);
+    --paper-3: var(--color-hero-lilac-2);
+  }
+  .paper-hero-peach {
+    --paper-1: var(--color-hero-peach-1);
+    --paper-2: var(--color-hero-peach-2);
+    --paper-3: var(--color-hero-peach-2);
+  }
+  .paper-hero-pink {
+    --paper-1: var(--color-hero-pink-1);
+    --paper-2: var(--color-hero-pink-2);
+    --paper-3: var(--color-hero-pink-2);
+  }
+
+  /* --- ribbons: the band colour and the bow's fill and edge --- */
+  .ribbon-gold {
+    --ribbon: linear-gradient(120deg, var(--color-gold-1), var(--color-gold-2));
+    --bow-fill: url(#bow-gold);
+    --bow-edge: var(--color-gold-edge);
+  }
+  .ribbon-plum {
+    --ribbon: linear-gradient(120deg, var(--color-plum-1), var(--color-plum-2));
+    --bow-fill: url(#bow-plum);
+    --bow-edge: var(--color-plum-edge);
+  }
+  .ribbon-hero-gold {
+    --ribbon: linear-gradient(120deg, var(--color-gold-hero), var(--color-gold-2));
+  }
+  .ribbon {
+    background: var(--ribbon);
+  }
+  .bow {
+    fill: var(--bow-fill);
+    stroke: var(--bow-edge);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+  .confetti-bit {
+    display: none;
+  }
+}

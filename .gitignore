@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.production
+.DS_Store
+npm-debug.log*
+
+# test artefacts
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# JetBrains project files
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# wrangler local state
+.wrangler/
+.dev.vars
